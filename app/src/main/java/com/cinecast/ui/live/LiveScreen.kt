@@ -51,7 +51,7 @@ fun LiveScreen(vm: LiveViewModel = viewModel()) {
             }
             else -> LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(ui.visible, key = { it.id + it.streamUrl }) { ch ->
-                    @Suppress("UNUSED_EXPRESSION") epgVersion
+                    @Suppress("UNUSED_VARIABLE") val epgTick = epgVersion
                     ChannelRow(ch, now, playingTitle = cast.title) { if (!vm.cast(ch)) toastNotConnected(ctx) }
                 }
             }
