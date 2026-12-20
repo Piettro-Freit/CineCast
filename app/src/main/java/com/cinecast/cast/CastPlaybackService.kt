@@ -38,7 +38,7 @@ class CastPlaybackService : Service() {
         super.onCreate()
         createChannel()
 
-        volumeProvider = object : VolumeProviderCompat(VOLUME_CONTROL_ABSOLUTE, 20, 10) {
+        volumeProvider = object : VolumeProviderCompat(VolumeProviderCompat.VOLUME_CONTROL_ABSOLUTE, 20, 10) {
             override fun onAdjustVolume(direction: Int) { cast.adjustVolume(direction) }
             override fun onSetVolumeTo(volume: Int) { cast.setVolume(volume / 20.0) }
         }
